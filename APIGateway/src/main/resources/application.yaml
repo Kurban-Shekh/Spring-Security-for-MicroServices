@@ -1,0 +1,32 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: APIGateway
+  main:
+    web-application-type: reactive
+  cloud:
+    gateway:
+      server:
+        webflux:
+          routes:
+            - id: security-service
+              uri: lb://SECURITY
+              predicates:
+                  - Path=/auth/**
+            - id: company-service
+              uri: lb://COMPANYSERVICE
+              predicates:
+                - Path=/company/**
+            - id: job-service
+              uri: lb://EMPLOYEESERVICE
+              predicates:
+                  - Path=/employee/**
+
+eureka:
+  client:
+    register-with-eureka: true
+    fetch-registry: true
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
